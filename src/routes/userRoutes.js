@@ -12,7 +12,7 @@ router.get('/', verificarToken, userController.getAll);
 router.put('/:id', verificarToken, userController.editarPerfil);
 router.get('/perfil', verificarToken, userController.getPerfil)
 router.get('/professores', verificarToken, userController.getProfessores);
-
+router.get('/alunos', verificarToken, userController.getAlunos);
 
 // Check-ins rotas
 router.post('/checkin', verificarToken, userController.realizarCheckin);

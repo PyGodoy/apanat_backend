@@ -122,6 +122,17 @@ const getProfessores = async (req,res) => {
     }
 }
 
+const getAlunos = async (req,res) => {
+    try {
+        const result = await pool.query(
+            "SELECT id, usuario, telefone, criado_em FROM users WHERE role = 'user' ORDER BY usuario"
+        );
+        res.status(200).json(result.rows)
+    } catch(error) {
+        res.status(500).json({error : "Não foi possivel buscar alunos"})
+    }
+}
+
 const editarPerfil = async (req, res) => {
     console.log("🔥 ROTA PUT CHAMADA");
 
@@ -317,6 +328,7 @@ module.exports = {
     login, 
     getPerfil, 
     getProfessores,
+    getAlunos,
     editarPerfil, 
     getAulas,
     criarAula,
